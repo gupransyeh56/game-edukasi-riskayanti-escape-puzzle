@@ -199,6 +199,105 @@
     display: block;
   }
 
+  .developer-card {
+    max-width: 760px;
+    margin: clamp(24px, 8vh, 72px) auto;
+    padding: clamp(24px, 5vw, 48px);
+    text-align: center;
+    border-color: rgba(0, 245, 212, 0.45);
+    box-shadow: 0 16px 45px rgba(0, 0, 0, 0.55), 0 0 32px rgba(157, 78, 221, 0.2);
+  }
+
+  .developer-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 68px;
+    height: 68px;
+    margin-bottom: 14px;
+    border: 1px solid rgba(255, 215, 0, 0.55);
+    border-radius: 50%;
+    background: rgba(255, 215, 0, 0.1);
+    box-shadow: 0 0 24px rgba(255, 215, 0, 0.2);
+    font-size: 2rem;
+  }
+
+  .developer-kicker {
+    color: var(--cyan-glow);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .developer-title {
+    margin: 8px 0 26px;
+    color: var(--gold);
+    font-size: clamp(1.7rem, 5vw, 2.5rem);
+    line-height: 1.2;
+    text-shadow: 0 0 22px rgba(255, 215, 0, 0.2);
+  }
+
+  .developer-details {
+    display: grid;
+    gap: 12px;
+    max-width: 560px;
+    margin: 0 auto 24px;
+    text-align: left;
+  }
+
+  .developer-detail {
+    display: grid;
+    grid-template-columns: minmax(150px, 0.85fr) 1.15fr;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    background: rgba(10, 8, 28, 0.58);
+  }
+
+  .developer-label {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .developer-value {
+    color: var(--text-main);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .developer-copyright {
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .developer-progress {
+    height: 4px;
+    margin-top: 18px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .developer-progress::after {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--purple-glow), var(--cyan-glow), var(--gold));
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: developerIntroProgress 5s linear forwards;
+  }
+
+  @keyframes developerIntroProgress {
+    to { transform: scaleX(1); }
+  }
+
   /* Cards & Buttons */
   .card {
     background: var(--card-bg);
@@ -877,6 +976,14 @@
       padding: 18px;
     }
   }
+
+  @media (max-width: 520px) {
+    .developer-detail {
+      grid-template-columns: 1fr;
+      gap: 5px;
+      padding: 14px 16px;
+    }
+  }
 </style>
 </head>
 <body>
@@ -912,8 +1019,35 @@
     </div>
   </div>
 
+  <!-- DEVELOPER INTRO -->
+  <div class="screen active" id="screen-developer">
+    <section class="card developer-card" aria-labelledby="developerIntroTitle">
+      <div class="developer-icon" aria-hidden="true">✨</div>
+      <p class="developer-kicker">Game Edukasi Interaktif</p>
+      <h1 class="developer-title" id="developerIntroTitle">Pengenalan Pengembang</h1>
+
+      <div class="developer-details">
+        <div class="developer-detail">
+          <span class="developer-label">Nama Pengembang</span>
+          <span class="developer-value">Riskayanti B. S. Pd</span>
+        </div>
+        <div class="developer-detail">
+          <span class="developer-label">Instansi</span>
+          <span class="developer-value">SMAN 9 SIDENRENG RAPPANG</span>
+        </div>
+        <div class="developer-detail">
+          <span class="developer-label">Mata Pelajaran</span>
+          <span class="developer-value">Bahasa Inggris</span>
+        </div>
+      </div>
+
+      <p class="developer-copyright">Hak Cipta Pengembang @ Riskayanti S. Pd - 2026</p>
+      <div class="developer-progress" aria-hidden="true"></div>
+    </section>
+  </div>
+
   <!-- SCREEN 1: MAIN MENU -->
-  <div class="screen active" id="screen-menu">
+  <div class="screen" id="screen-menu">
     <div class="card">
       <div class="game-logo">
         <span class="crown">👑📖✨</span>
@@ -1395,6 +1529,7 @@ const Game = {
     this.spawnParticles();
     this.loadFromStorage();
     this.updateMenuPreview();
+    window.setTimeout(() => this.switchScreen('screen-menu'), 5000);
   },
 
   spawnParticles() {
