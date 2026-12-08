@@ -36,6 +36,20 @@
     position: relative;
   }
 
+  body.menu-background {
+    background-image:
+      linear-gradient(rgba(15, 12, 41, 0.18), rgba(15, 12, 41, 0.32)),
+      url("./menu-background.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  #screen-menu .card {
+    background: rgba(15, 12, 41, 0.68);
+    border-color: rgba(255, 215, 0, 0.5);
+  }
+
   /* Animated Fantasy Particles Background */
   .magic-bg {
     position: fixed;
@@ -1650,6 +1664,7 @@ const Game = {
   switchScreen(screenId) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById(screenId).classList.add('active');
+    document.body.classList.toggle('menu-background', screenId === 'screen-menu');
 
     const hud = document.getElementById('hudBar');
     const inv = document.getElementById('inventoryBar');
