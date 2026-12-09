@@ -2274,7 +2274,10 @@ const Level1 = {
       [shuffledOptions[i], shuffledOptions[j]] = [shuffledOptions[j], shuffledOptions[i]];
     }
     const challenge3Container = document.getElementById('l1-c3-options');
-    shuffledOptions.forEach(option => challenge3Container.appendChild(option));
+    shuffledOptions.forEach((option, index) => {
+      option.textContent = option.textContent.replace(/^[A-D]\./, `${String.fromCharCode(65 + index)}.`);
+      challenge3Container.appendChild(option);
+    });
 
     const initialCards = [
       { id: 'A', text: 'A. The prince found Cinderella and married her.' },
