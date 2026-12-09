@@ -1206,8 +1206,8 @@
 
       <!-- Tantangan 1 -->
       <div class="challenge-box" id="l1-c1">
-        <h3>Tantangan 1: Susun Struktur Cerita Cinderella (Drag & Drop)</h3>
-        <p style="color:var(--text-muted); margin-bottom:10px;">Seret (drag) kartu cerita atau gunakan tombol panah ⬆⬇ untuk menyusun urutan yang benar (Orientation → Complication → Resolution):</p>
+        <h3>Tantangan 1: Susun Lima Peristiwa Cerita Cinderella</h3>
+        <p style="color:var(--text-muted); margin-bottom:10px;">Seret kartu cerita atau gunakan tombol panah ⬆⬇ untuk menyusun peristiwa dari awal hingga akhir:</p>
         <div class="dnd-container" id="l1-dnd-list"></div>
         <button class="btn btn-gold" onclick="Level1.checkDnd()">✔ Periksa Urutan</button>
         <div class="feedback-msg" id="l1-c1-fb"></div>
@@ -1220,9 +1220,24 @@
         <div class="options-grid" id="l1-c2-options">
           <button class="option-btn" onclick="Level1.answerMcq('A', this)">A. Cinderella married the prince.</button>
           <button class="option-btn" onclick="Level1.answerMcq('B', this)">B. Cinderella lived with her stepmother.</button>
-          <button class="option-btn" onclick="Level1.answerMcq('C', this)">C. The prince found Cinderella.</button>
+          <button class="option-btn" onclick="Level1.answerMcq('C', this)">C. Cinderella was not allowed to attend the royal ball.</button>
+          <button class="option-btn" onclick="Level1.answerMcq('D', this)">D. Cinderella left the royal ball at midnight.</button>
+          <button class="option-btn" onclick="Level1.answerMcq('E', this)">E. The fairy godmother turned a pumpkin into a carriage.</button>
         </div>
         <div class="feedback-msg" id="l1-c2-fb"></div>
+      </div>
+
+      <!-- Tantangan 3 -->
+      <div class="challenge-box" id="l1-c3">
+        <h3>Tantangan 3: Identifikasi Bagian Complication</h3>
+        <p>Manakah peristiwa yang menunjukkan <strong>Complication</strong> (masalah) dalam kisah Cinderella?</p>
+        <div class="options-grid" id="l1-c3-options">
+          <button class="option-btn" onclick="Level1.answerComplication('A', this)">A. Cinderella lived with her stepmother and stepsisters.</button>
+          <button class="option-btn" onclick="Level1.answerComplication('B', this)">B. Cinderella's stepmother forbade her to attend the royal ball.</button>
+          <button class="option-btn" onclick="Level1.answerComplication('C', this)">C. Cinderella married the prince.</button>
+          <button class="option-btn" onclick="Level1.answerComplication('D', this)">D. The prince searched for the owner of the glass slipper.</button>
+        </div>
+        <div class="feedback-msg" id="l1-c3-fb"></div>
       </div>
 
       <div style="text-align:right;">
@@ -2212,24 +2227,29 @@ function createSortableList(containerId, itemsData, onOrderChange) {
 const Level1 = {
   c1Done: false,
   c2Done: false,
+  c3Done: false,
   dndCtrl: null,
 
   init() {
     this.c1Done = false;
     this.c2Done = false;
+    this.c3Done = false;
     document.getElementById('l1-finish-btn').disabled = true;
     document.getElementById('l1-c1-fb').className = 'feedback-msg';
     document.getElementById('l1-c2-fb').className = 'feedback-msg';
+    document.getElementById('l1-c3-fb').className = 'feedback-msg';
 
-    document.querySelectorAll('#l1-c2-options .option-btn').forEach(b => {
+    document.querySelectorAll('#l1-c2-options .option-btn, #l1-c3-options .option-btn').forEach(b => {
       b.className = 'option-btn';
       b.disabled = false;
     });
 
     const initialCards = [
-      { id: 'A', text: 'A. Cinderella married the prince.' },
-      { id: 'B', text: 'B. Cinderella lived with her cruel stepmother.' },
-      { id: 'C', text: 'C. She could not attend the royal ball.' }
+      { id: 'A', text: 'A. The prince found Cinderella and married her.' },
+      { id: 'B', text: 'B. Cinderella lived with her stepmother and stepsisters.' },
+      { id: 'C', text: 'C. Her stepmother forbade her to attend the royal ball.' },
+      { id: 'D', text: 'D. Her fairy godmother helped her get ready for the ball.' },
+      { id: 'E', text: 'E. Cinderella fled at midnight and left behind a glass slipper.' }
     ];
     this.dndCtrl = createSortableList('l1-dnd-list', initialCards);
   },
@@ -2239,16 +2259,16 @@ const Level1 = {
     const order = this.dndCtrl.getItems().map(i => i.id).join('');
     const fb = document.getElementById('l1-c1-fb');
 
-    if (order === 'BCA') {
+    if (order === 'BCDEA') {
       this.c1Done = true;
       Game.recordAnswer(true, 'Generic Structure', 1);
       Game.addChallengeBonus();
-      fb.textContent = '✅ Tepat sekali! Urutan Generic Structure: B (Orientation) → C (Complication) → A (Resolution). (+60 Skor)';
+      fb.textContent = '✅ Tepat sekali! Urutan cerita: kehidupan Cinderella → dilarang ke pesta → dibantu ibu peri → kehilangan sepatu kaca → bertemu pangeran. (+60 Skor)';
       fb.className = 'feedback-msg show ok';
       this.checkAllDone();
     } else {
       Game.recordAnswer(false, 'Generic Structure', 1);
-      fb.textContent = '❌ Urutan belum tepat. Ingat: Orientation (pengenalan) → Complication (masalah) → Resolution (akhir bahagia).';
+      fb.textContent = '❌ Urutan belum tepat. Mulailah dengan kehidupan Cinderella, lalu ikuti masalah dan peristiwa di pesta hingga akhir cerita.';
       fb.className = 'feedback-msg show err';
     }
   },
@@ -2262,19 +2282,39 @@ const Level1 = {
       document.querySelectorAll('#l1-c2-options .option-btn').forEach(b => b.disabled = true);
       Game.recordAnswer(true, 'Generic Structure', 1);
       Game.addChallengeBonus();
-      fb.textContent = '✅ Benar! "Cinderella lived with her stepmother" memperkenalkan tokoh dan latar cerita (Orientation). (+60 Skor)';
+      fb.textContent = '✅ Benar! Kehidupan Cinderella bersama keluarganya memperkenalkan tokoh dan latar cerita (Orientation). (+60 Skor)';
       fb.className = 'feedback-msg show ok';
       this.checkAllDone();
     } else {
       btn.classList.add('wrong');
       Game.recordAnswer(false, 'Generic Structure', 1);
-      fb.textContent = '❌ Kurang tepat! Kalimat tersebut merupakan bagian dari Resolution. Coba pilih bagian pengenalan awal cerita.';
+      fb.textContent = '❌ Kurang tepat! Orientation memperkenalkan tokoh dan latar. Pilih kalimat yang menjelaskan kehidupan Cinderella.';
+      fb.className = 'feedback-msg show err';
+    }
+  },
+
+  answerComplication(choice, btn) {
+    if (this.c3Done) return;
+    const fb = document.getElementById('l1-c3-fb');
+    if (choice === 'B') {
+      this.c3Done = true;
+      btn.classList.add('correct');
+      document.querySelectorAll('#l1-c3-options .option-btn').forEach(b => b.disabled = true);
+      Game.recordAnswer(true, 'Generic Structure', 1);
+      Game.addChallengeBonus();
+      fb.textContent = '✅ Benar! Cinderella dilarang pergi ke pesta—itulah masalah utama (Complication). (+60 Skor)';
+      fb.className = 'feedback-msg show ok';
+      this.checkAllDone();
+    } else {
+      btn.classList.add('wrong');
+      Game.recordAnswer(false, 'Generic Structure', 1);
+      fb.textContent = '❌ Belum tepat. Complication adalah masalah atau konflik yang dihadapi tokoh dalam cerita.';
       fb.className = 'feedback-msg show err';
     }
   },
 
   checkAllDone() {
-    if (this.c1Done && this.c2Done) {
+    if (this.c1Done && this.c2Done && this.c3Done) {
       document.getElementById('l1-finish-btn').disabled = false;
     }
   },
