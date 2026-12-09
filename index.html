@@ -1236,6 +1236,7 @@
           <button class="option-btn" onclick="Level1.answerComplication('B', this)">B. The prince searched for the owner of the glass slipper.</button>
           <button class="option-btn" onclick="Level1.answerComplication('C', this)">C. Cinderella married the prince.</button>
           <button class="option-btn" onclick="Level1.answerComplication('D', this)">D. Cinderella's stepmother forbade her to attend the royal ball.</button>
+          <button class="option-btn" onclick="Level1.answerComplication('E', this)">E. Cinderella danced with the prince at the royal ball.</button>
         </div>
         <div class="feedback-msg" id="l1-c3-fb"></div>
       </div>
@@ -2268,14 +2269,18 @@ const Level1 = {
       b.disabled = false;
     });
 
-    const shuffledOptions = [...challenge3Options];
+    const correctOption = [...challenge3Options].find(option =>
+      option.getAttribute('onclick').includes("answerComplication('D'")
+    );
+    const shuffledOptions = [...challenge3Options].filter(option => option !== correctOption);
     for (let i = shuffledOptions.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [shuffledOptions[i], shuffledOptions[j]] = [shuffledOptions[j], shuffledOptions[i]];
     }
+    shuffledOptions.splice(3, 0, correctOption);
     const challenge3Container = document.getElementById('l1-c3-options');
     shuffledOptions.forEach((option, index) => {
-      option.textContent = option.textContent.replace(/^[A-D]\./, `${String.fromCharCode(65 + index)}.`);
+      option.textContent = option.textContent.replace(/^[A-E]\./, `${String.fromCharCode(65 + index)}.`);
       challenge3Container.appendChild(option);
     });
 
