@@ -2262,10 +2262,19 @@ const Level1 = {
     document.getElementById('l1-c2-fb').className = 'feedback-msg';
     document.getElementById('l1-c3-fb').className = 'feedback-msg';
 
+    const challenge3Options = document.querySelectorAll('#l1-c3-options .option-btn');
     document.querySelectorAll('#l1-c2-options .option-btn, #l1-c3-options .option-btn').forEach(b => {
       b.className = 'option-btn';
       b.disabled = false;
     });
+
+    const shuffledOptions = [...challenge3Options];
+    for (let i = shuffledOptions.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffledOptions[i], shuffledOptions[j]] = [shuffledOptions[j], shuffledOptions[i]];
+    }
+    const challenge3Container = document.getElementById('l1-c3-options');
+    shuffledOptions.forEach(option => challenge3Container.appendChild(option));
 
     const initialCards = [
       { id: 'A', text: 'A. The prince found Cinderella and married her.' },
