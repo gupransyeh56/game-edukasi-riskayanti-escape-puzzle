@@ -1264,9 +1264,10 @@
         <h3>Tantangan 1: Pemahaman Bacaan</h3>
         <p><strong>Who was chasing Timun Mas?</strong></p>
         <div class="options-grid" id="l2-q1-options">
-          <button class="option-btn" onclick="Level2.answerQ1('A', this)">A. Giant</button>
-          <button class="option-btn" onclick="Level2.answerQ1('B', this)">B. Prince</button>
-          <button class="option-btn" onclick="Level2.answerQ1('C', this)">C. Farmer</button>
+          <button class="option-btn" onclick="Level2.answerQ1('A', this)">A. Buto Ijo</button>
+          <button class="option-btn" onclick="Level2.answerQ1('B', this)">B. The prince</button>
+          <button class="option-btn" onclick="Level2.answerQ1('C', this)">C. A farmer</button>
+          <button class="option-btn" onclick="Level2.answerQ1('D', this)">D. The fairy godmother</button>
         </div>
         <div class="feedback-msg" id="l2-q1-fb"></div>
       </div>
@@ -1280,6 +1281,28 @@
           <button class="option-btn" onclick="Level2.answerQ2('False', this)">❌ False</button>
         </div>
         <div class="feedback-msg" id="l2-q2-fb"></div>
+      </div>
+
+      <!-- Tantangan 3 -->
+      <div class="challenge-box">
+        <h3>Tantangan 3: Analisis Pernyataan (True / False)</h3>
+        <p><strong>"Timun Mas emerged from a golden cucumber."</strong></p>
+        <div class="options-grid" style="grid-template-columns: 1fr 1fr;" id="l2-q3-options">
+          <button class="option-btn" onclick="Level2.answerQ3('True', this)">✅ True</button>
+          <button class="option-btn" onclick="Level2.answerQ3('False', this)">❌ False</button>
+        </div>
+        <div class="feedback-msg" id="l2-q3-fb"></div>
+      </div>
+
+      <!-- Tantangan 4 -->
+      <div class="challenge-box">
+        <h3>Tantangan 4: Analisis Pernyataan (True / False)</h3>
+        <p><strong>"Mbok Srini gave Timun Mas a sword and a magic ring."</strong></p>
+        <div class="options-grid" style="grid-template-columns: 1fr 1fr;" id="l2-q4-options">
+          <button class="option-btn" onclick="Level2.answerQ4('True', this)">✅ True</button>
+          <button class="option-btn" onclick="Level2.answerQ4('False', this)">❌ False</button>
+        </div>
+        <div class="feedback-msg" id="l2-q4-fb"></div>
       </div>
 
       <div style="text-align:right;">
@@ -2330,15 +2353,21 @@ const Level1 = {
 const Level2 = {
   q1Done: false,
   q2Done: false,
+  q3Done: false,
+  q4Done: false,
 
   init() {
     this.q1Done = false;
     this.q2Done = false;
+    this.q3Done = false;
+    this.q4Done = false;
     document.getElementById('l2-finish-btn').disabled = true;
     document.getElementById('l2-q1-fb').className = 'feedback-msg';
     document.getElementById('l2-q2-fb').className = 'feedback-msg';
+    document.getElementById('l2-q3-fb').className = 'feedback-msg';
+    document.getElementById('l2-q4-fb').className = 'feedback-msg';
 
-    document.querySelectorAll('#l2-q1-options .option-btn, #l2-q2-options .option-btn').forEach(b => {
+    document.querySelectorAll('#l2-q1-options .option-btn, #l2-q2-options .option-btn, #l2-q3-options .option-btn, #l2-q4-options .option-btn').forEach(b => {
       b.className = 'option-btn';
       b.disabled = false;
     });
@@ -2384,8 +2413,48 @@ const Level2 = {
     }
   },
 
+  answerQ3(choice, btn) {
+    if (this.q3Done) return;
+    const fb = document.getElementById('l2-q3-fb');
+    if (choice === 'True') {
+      this.q3Done = true;
+      btn.classList.add('correct');
+      document.querySelectorAll('#l2-q3-options .option-btn').forEach(b => b.disabled = true);
+      Game.recordAnswer(true, 'Reading Comprehension', 2);
+      Game.addChallengeBonus();
+      fb.textContent = '✅ Tepat! Timun Mas muncul dari mentimun emas. (+60 Skor)';
+      fb.className = 'feedback-msg show ok';
+      this.checkAllDone();
+    } else {
+      btn.classList.add('wrong');
+      Game.recordAnswer(false, 'Reading Comprehension', 2);
+      fb.textContent = '❌ Belum tepat. Baca kembali bagian awal cerita tentang asal-usul Timun Mas.';
+      fb.className = 'feedback-msg show err';
+    }
+  },
+
+  answerQ4(choice, btn) {
+    if (this.q4Done) return;
+    const fb = document.getElementById('l2-q4-fb');
+    if (choice === 'False') {
+      this.q4Done = true;
+      btn.classList.add('correct');
+      document.querySelectorAll('#l2-q4-options .option-btn').forEach(b => b.disabled = true);
+      Game.recordAnswer(true, 'Reading Comprehension', 2);
+      Game.addChallengeBonus();
+      fb.textContent = '✅ Benar! Benda ajaibnya adalah biji mentimun, jarum, garam, dan terasi—bukan pedang atau cincin. (+60 Skor)';
+      fb.className = 'feedback-msg show ok';
+      this.checkAllDone();
+    } else {
+      btn.classList.add('wrong');
+      Game.recordAnswer(false, 'Reading Comprehension', 2);
+      fb.textContent = '❌ Pernyataan itu salah. Periksa kembali empat benda ajaib yang diberikan Mbok Srini.';
+      fb.className = 'feedback-msg show err';
+    }
+  },
+
   checkAllDone() {
-    if (this.q1Done && this.q2Done) {
+    if (this.q1Done && this.q2Done && this.q3Done && this.q4Done) {
       document.getElementById('l2-finish-btn').disabled = false;
     }
   },
