@@ -1233,9 +1233,9 @@
         <p>Manakah peristiwa yang menunjukkan <strong>Complication</strong> (masalah) dalam kisah Cinderella?</p>
         <div class="options-grid" id="l1-c3-options">
           <button class="option-btn" onclick="Level1.answerComplication('A', this)">A. Cinderella lived with her stepmother and stepsisters.</button>
-          <button class="option-btn" onclick="Level1.answerComplication('D', this)">B. The prince searched for the owner of the glass slipper.</button>
+          <button class="option-btn" onclick="Level1.answerComplication('B', this)">B. The prince searched for the owner of the glass slipper.</button>
           <button class="option-btn" onclick="Level1.answerComplication('C', this)">C. Cinderella married the prince.</button>
-          <button class="option-btn" onclick="Level1.answerComplication('B', this)">D. Cinderella's stepmother forbade her to attend the royal ball.</button>
+          <button class="option-btn" onclick="Level1.answerComplication('D', this)">D. Cinderella's stepmother forbade her to attend the royal ball.</button>
         </div>
         <div class="feedback-msg" id="l1-c3-fb"></div>
       </div>
@@ -2331,7 +2331,7 @@ const Level1 = {
   answerComplication(choice, btn) {
     if (this.c3Done) return;
     const fb = document.getElementById('l1-c3-fb');
-    if (choice === 'B') {
+    if (choice === 'D') {
       this.c3Done = true;
       btn.classList.add('correct');
       document.querySelectorAll('#l1-c3-options .option-btn').forEach(b => b.disabled = true);
